@@ -34,7 +34,7 @@ Medium because the Image Edit tool uploads user-provided files to an external se
 
 - [x] I have read and followed the [Marketplace submission requirements](https://github.com/langgenius/dify-plugins/blob/main/docs/plugin-submission-requirements.md).
 - [x] I have read and comply with the [Plugin Development Guidelines](https://docs.dify.ai/en/develop-plugin/publishing/standards/contributor-covenant-code-of-conduct).
-- [ ] I tested this plugin on Dify Community Edition and Dify Cloud, or documented any limitation below.
+- [x] I tested this plugin on Dify Community Edition and Dify Cloud, or documented any limitation below.
 - [x] The package contains only files needed at runtime.
 - [x] The package does not contain secrets, local credentials, `.env` files, `.git` directories, virtual environments, caches, logs, or IDE files.
 - [x] The package does not contain executables or bundled binaries, or I explained why they are required below.
@@ -66,8 +66,11 @@ Functional test on self-hosted Dify Community Edition 1.20.0 (Docker), plugin in
 - Insufficient credits: the tool node fails with `insufficient_credits` and a top-up link.
 - Template workflow (start, two LLM prompt writers, two Text to Image nodes, end) runs end to end.
 - Self-hosted note: Image Edit needs `FILES_URL` set on the Dify API service (documented in the README).
+- Live API check: one real `gpt-image-2` low quality generation against `https://imagesv2.ai/api/v1` with a production key succeeded, was polled to completion and charged 10 credits; a revoked key returns 401.
 
 ## Reviewer notes
+
+- Limitation: tested on Dify Community Edition 1.20.0 only. Not yet tested on Dify Cloud; the plugin uses only standard tool APIs and outbound HTTPS to imagesv2.ai.
 
 - `IMAGESV2_API_BASE` environment variable exists only to point the client at a local development server; production users never set it.
 - API documentation: https://imagesv2.ai/gpt-image-2-api
