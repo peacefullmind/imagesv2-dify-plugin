@@ -1,0 +1,357 @@
+app:
+  description: 'Turn a product name, selling points and a style into a studio main
+    image and a vertical ad creative. An LLM writes the image prompts, then the imagesv2
+    GPT Image 2 plugin renders them. Powered by imagesv2 (https://imagesv2.ai/?utm_source=dify).
+    More product image tools: https://gptimage25.app/?utm_source=dify'
+  icon: 🖼️
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: Product Ad Image Generator
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: peacefullmind/imagesv2:0.0.1@b0fb286c256a7b6643eee6ce3dd62716a3d833ac2ca8af045bcc9217a9ed4e4c
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 🖼️
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Product Ad Image Generator
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: llm
+      id: start-llm_main
+      source: start
+      sourceHandle: source
+      target: llm_main
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: llm
+      id: start-llm_ad
+      source: start
+      sourceHandle: source
+      target: llm_ad
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: tool
+      id: llm_main-img_main
+      source: llm_main
+      sourceHandle: source
+      target: img_main
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: tool
+      id: llm_ad-img_ad
+      source: llm_ad
+      sourceHandle: source
+      target: img_ad
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: end
+      id: img_main-end
+      source: img_main
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: end
+      id: img_ad-end
+      source: img_ad
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        desc: Product details
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - label: Product name
+          max_length: 120
+          options: []
+          required: true
+          type: text-input
+          variable: product_name
+        - label: Selling points
+          max_length: 1000
+          options: []
+          required: true
+          type: paragraph
+          variable: selling_points
+        - default: Clean studio
+          label: Style
+          options:
+          - Clean studio
+          - Lifestyle scene
+          - Luxury dark
+          - Bold pop color
+          - Natural organic
+          - Minimal flat lay
+          required: true
+          type: select
+          variable: style
+      height: 140
+      id: start
+      position:
+        x: 80
+        y: 300
+      positionAbsolute:
+        x: 80
+        y: 300
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: mock-llm
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: main-system
+          role: system
+          text: 'You are an e-commerce art director. Write ONE image generation prompt
+            in English for a product main image (square, marketplace listing hero).
+
+            Rules: show the product clearly as the hero, centered, sharp focus; describe
+            background, lighting, camera angle, materials and mood; follow the requested
+            style; no people unless the style needs a lifestyle scene; do not add
+            any text or logos besides what is on the product itself.
+
+            Output only the prompt, 60 to 120 words, no preamble.'
+        - id: main-user
+          role: user
+          text: 'Product: {{#start.product_name#}}
+
+            Selling points: {{#start.selling_points#}}
+
+            Style: {{#start.style#}}'
+        selected: false
+        title: Write main image prompt
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: llm_main
+      position:
+        x: 400
+        y: 180
+      positionAbsolute:
+        x: 400
+        y: 180
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.8
+          mode: chat
+          name: mock-llm
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ad-system
+          role: system
+          text: 'You are a performance marketing designer. Write ONE image generation
+            prompt in English for a vertical social ad creative (portrait 2:3, for
+            Instagram, TikTok or Pinterest).
+
+            Rules: the product is the visual hero; include a short punchy headline
+            of at most 6 words taken from the strongest selling point, and give the
+            exact headline text in double quotes with its placement and typography;
+            leave clean space for the headline; follow the requested style; describe
+            layout, colors, lighting and mood.
+
+            Output only the prompt, 70 to 140 words, no preamble.'
+        - id: ad-user
+          role: user
+          text: 'Product: {{#start.product_name#}}
+
+            Selling points: {{#start.selling_points#}}
+
+            Style: {{#start.style#}}'
+        selected: false
+        title: Write ad creative prompt
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: llm_ad
+      position:
+        x: 400
+        y: 420
+      positionAbsolute:
+        x: 400
+        y: 420
+      type: custom
+      width: 244
+    - data:
+        desc: Square 1:1 product hero
+        plugin_unique_identifier: peacefullmind/imagesv2:0.0.1@b0fb286c256a7b6643eee6ce3dd62716a3d833ac2ca8af045bcc9217a9ed4e4c
+        provider_id: peacefullmind/imagesv2/imagesv2
+        provider_name: peacefullmind/imagesv2/imagesv2
+        provider_type: builtin
+        selected: false
+        title: Main image (GPT Image 2)
+        tool_configurations:
+          aspect: '1:1'
+          model: gpt-image-2
+          n: 1
+          quality: medium
+          transparent_background: false
+        tool_label: GPT Image 2 Text to Image
+        tool_name: text_to_image
+        tool_parameters:
+          prompt:
+            type: mixed
+            value: '{{#llm_main.text#}}'
+        type: tool
+      height: 54
+      id: img_main
+      position:
+        x: 720
+        y: 180
+      positionAbsolute:
+        x: 720
+        y: 180
+      type: custom
+      width: 244
+    - data:
+        desc: Portrait 2:3 social ad with headline
+        plugin_unique_identifier: peacefullmind/imagesv2:0.0.1@b0fb286c256a7b6643eee6ce3dd62716a3d833ac2ca8af045bcc9217a9ed4e4c
+        provider_id: peacefullmind/imagesv2/imagesv2
+        provider_name: peacefullmind/imagesv2/imagesv2
+        provider_type: builtin
+        selected: false
+        title: Ad creative (GPT Image 2)
+        tool_configurations:
+          aspect: '2:3'
+          model: gpt-image-2
+          n: 1
+          quality: medium
+          transparent_background: false
+        tool_label: GPT Image 2 Text to Image
+        tool_name: text_to_image
+        tool_parameters:
+          prompt:
+            type: mixed
+            value: '{{#llm_ad.text#}}'
+        type: tool
+      height: 54
+      id: img_ad
+      position:
+        x: 720
+        y: 420
+      positionAbsolute:
+        x: 720
+        y: 420
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - img_main
+          - files
+          variable: main_image
+        - value_selector:
+          - img_ad
+          - files
+          variable: ad_image
+        - value_selector:
+          - img_main
+          - json
+          variable: main_image_info
+        - value_selector:
+          - img_ad
+          - json
+          variable: ad_image_info
+        - value_selector:
+          - llm_main
+          - text
+          variable: main_prompt
+        - value_selector:
+          - llm_ad
+          - text
+          variable: ad_prompt
+        selected: false
+        title: End
+        type: end
+      height: 140
+      id: end
+      position:
+        x: 1040
+        y: 300
+      positionAbsolute:
+        x: 1040
+        y: 300
+      type: custom
+      width: 244
+  rag_pipeline_variables: []

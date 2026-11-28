@@ -1,0 +1,32 @@
+identity:
+  author: peacefullmind
+  name: imagesv2
+  label:
+    en_US: imagesv2 (GPT Image 2)
+    zh_Hans: imagesv2（GPT Image 2）
+  description:
+    en_US: Generate and edit images with GPT Image 2, GPT Image 2.5/2.6, Nano Banana and Seedream through imagesv2.ai - product photos, ad creatives, posters.
+    zh_Hans: 通过 imagesv2.ai 使用 GPT Image 2、GPT Image 2.5/2.6、Nano Banana、Seedream 生成和编辑图片。
+  icon: icon.png
+  tags:
+    - image
+    - design
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: imagesv2 API Key
+      zh_Hans: imagesv2 API Key
+    placeholder:
+      en_US: sk-...
+    help:
+      en_US: Sign in to imagesv2.ai, open Settings > API Keys and create a key. Generations use your imagesv2 credits.
+      zh_Hans: 登录 imagesv2.ai，在「设置 > API Keys」创建 key。生成会消耗你的 imagesv2 积分。
+    url: https://imagesv2.ai/settings/apikeys?utm_source=dify
+tools:
+  - tools/text_to_image.yaml
+  - tools/edit_image.yaml
+extra:
+  python:
+    source: provider/imagesv2.py

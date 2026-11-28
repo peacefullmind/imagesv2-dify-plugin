@@ -1,0 +1,142 @@
+identity:
+  name: edit_image
+  author: peacefullmind
+  label:
+    en_US: GPT Image 2 Image Edit
+    zh_Hans: GPT Image 2 图生图 / 编辑
+description:
+  human:
+    en_US: Edit images or generate new ones from reference images - put a product into a new scene, change background, restyle, combine several photos.
+    zh_Hans: 基于参考图编辑或生成：把商品放进新场景、换背景、改风格、多图合成。
+  llm: Edits or transforms one or more input images according to a text instruction and returns the resulting image files and URLs. Use it when the user provides images and asks to change, restyle, extend or place them in a new scene.
+parameters:
+  - name: images
+    type: files
+    required: true
+    form: llm
+    label:
+      en_US: Input images
+      zh_Hans: 输入图片
+    human_description:
+      en_US: One or more reference images (JPEG, PNG, WebP, HEIC). Up to 9.
+      zh_Hans: 一张或多张参考图（JPEG、PNG、WebP、HEIC），最多 9 张。
+    llm_description: The image files to edit or use as references.
+  - name: prompt
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Instruction
+      zh_Hans: 修改要求
+    human_description:
+      en_US: What to change, e.g. "Place this bottle on a marble kitchen counter in morning light".
+      zh_Hans: 想怎么改，例如「把这个瓶子放到晨光下的大理石厨房台面上」。
+    llm_description: A clear instruction describing how to edit or use the input images.
+  - name: model
+    type: select
+    required: false
+    default: gpt-image-2
+    form: form
+    label:
+      en_US: Model
+      zh_Hans: 模型
+    human_description:
+      en_US: GPT Image 2 is best for product photos and text in images. Prices are listed at imagesv2.ai/gpt-image-2-api.
+      zh_Hans: GPT Image 2 最适合商品图和图中文字。价格见 imagesv2.ai/gpt-image-2-api。
+    options:
+      - value: 'gpt-image-2'
+        label:
+          en_US: 'GPT Image 2'
+      - value: 'gpt-image-2.6-flare'
+        label:
+          en_US: 'GPT Image 2.6 Flare'
+      - value: 'gpt-image-2.6-sunburst'
+        label:
+          en_US: 'GPT Image 2.6 Sunburst'
+      - value: 'gpt-image-2.5-flare'
+        label:
+          en_US: 'GPT Image 2.5 Flare'
+      - value: 'gpt-image-2.5-sunburst'
+        label:
+          en_US: 'GPT Image 2.5 Sunburst'
+      - value: 'gemini-nano-banana-2.1'
+        label:
+          en_US: 'Nano Banana 2.1'
+      - value: 'gemini-3-pro-image'
+        label:
+          en_US: 'Nano Banana Pro'
+      - value: 'seedream/5.5'
+        label:
+          en_US: 'Seedream 5.5'
+  - name: aspect
+    type: select
+    required: false
+    default: '1:1'
+    form: form
+    label:
+      en_US: Aspect ratio
+      zh_Hans: 画幅比例
+    human_description:
+      en_US: Output shape. GPT Image models map it to 1024x1024, 1536x1024 or 1024x1536.
+      zh_Hans: 输出画幅。GPT Image 系列对应 1024x1024、1536x1024 或 1024x1536。
+    options:
+      - value: '1:1'
+        label:
+          en_US: 'Square 1:1'
+      - value: '3:2'
+        label:
+          en_US: 'Landscape 3:2'
+      - value: '2:3'
+        label:
+          en_US: 'Portrait 2:3'
+      - value: 'auto'
+        label:
+          en_US: 'Auto'
+  - name: quality
+    type: select
+    required: false
+    default: medium
+    form: form
+    label:
+      en_US: Quality (GPT Image models)
+      zh_Hans: 质量（GPT Image 系列）
+    human_description:
+      en_US: Higher quality costs more credits. Ignored by other models.
+      zh_Hans: 质量越高积分越多，其他模型忽略此项。
+    options:
+      - value: 'low'
+        label:
+          en_US: 'Low'
+      - value: 'medium'
+        label:
+          en_US: 'Medium'
+      - value: 'high'
+        label:
+          en_US: 'High'
+  - name: n
+    type: number
+    required: false
+    default: 1
+    min: 1
+    max: 4
+    form: form
+    label:
+      en_US: Number of images (GPT Image models)
+      zh_Hans: 张数（GPT Image 系列）
+    human_description:
+      en_US: How many images to generate in one call (1 to 4). Each image is billed.
+      zh_Hans: 一次生成几张（1–4），每张单独计积分。
+  - name: transparent_background
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Transparent background (GPT Image models)
+      zh_Hans: 透明背景（GPT Image 系列）
+    human_description:
+      en_US: Return a PNG with a transparent background, useful for product cutouts and stickers.
+      zh_Hans: 输出透明背景 PNG，适合商品抠图和贴纸。
+extra:
+  python:
+    source: tools/edit_image.py
