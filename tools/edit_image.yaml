@@ -95,14 +95,14 @@ parameters:
   - name: quality
     type: select
     required: false
-    default: medium
+    default: low
     form: form
     label:
       en_US: Quality (GPT Image models)
       zh_Hans: 质量（GPT Image 系列）
     human_description:
-      en_US: Higher quality costs more credits. Ignored by other models.
-      zh_Hans: 质量越高积分越多，其他模型忽略此项。
+      en_US: Higher quality costs more credits. Low is the default and works for the new-account first image offer (3 credits). Ignored by other models.
+      zh_Hans: 质量越高积分越多。默认低质量，新账号首张图只需 3 积分。其他模型忽略此项。
     options:
       - value: 'low'
         label:

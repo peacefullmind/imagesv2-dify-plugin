@@ -13,7 +13,7 @@ Generate product photos, ad creatives, posters and illustrations inside your Dif
 3. In Dify, install **imagesv2** from the Marketplace, open **Tools > imagesv2 > Authorize**, paste the key and save. The key is checked against your account balance.
 4. Add the **GPT Image 2 Text to Image** or **GPT Image 2 Image Edit** tool to an Agent, Chatflow or Workflow.
 
-New accounts get free trial credits. Images from accounts without a purchase carry a small watermark; any [credit pack](https://imagesv2.ai/pricing?utm_source=dify) removes it.
+New accounts get 3 trial credits, enough for one image at Low quality (the default) with a GPT Image model. Images from accounts without a purchase carry a small watermark; any [credit pack](https://imagesv2.ai/pricing?utm_source=dify) removes it.
 
 ## Connection requirements
 
@@ -31,7 +31,7 @@ New accounts get free trial credits. Images from accounts without a purchase car
 | Prompt | What to create. Be specific about subject, setting, lighting, style and any text to render. |
 | Model | GPT Image 2 (default), GPT Image 2.6 Flare / Sunburst, GPT Image 2.5 Flare / Sunburst, Nano Banana 2.1, Nano Banana Pro, Seedream 5.5 |
 | Aspect ratio | 1:1, 3:2, 2:3 or Auto |
-| Quality | Low, Medium, High (GPT Image models) |
+| Quality | Low (default), Medium, High (GPT Image models) |
 | Number of images | 1 to 4 (GPT Image models) |
 | Transparent background | PNG with alpha (GPT Image models) |
 
@@ -45,12 +45,12 @@ Each tool returns the generated image files, plus a JSON message with `image_url
 
 ## Pricing
 
-Credits per image at default settings: GPT Image 2 low 10 / medium 40 / high 110, GPT Image 2.6 from 30, Nano Banana 2.1 40, Nano Banana Pro 140, Seedream 5.5 20. Editing adds a small surcharge per reference image. Failed generations are refunded automatically. Full price list: [API docs](https://imagesv2.ai/gpt-image-2-api?utm_source=dify).
+Credits per image at default settings: GPT Image 2 low 10 / medium 30 / high 110, GPT Image 2.6 from 20, Nano Banana 2.1 20, Nano Banana Pro 70, Seedream 5.5 10. Editing adds a small surcharge per reference image. Failed generations are refunded automatically. Full price list: [API docs](https://imagesv2.ai/gpt-image-2-api?utm_source=dify).
 
 ## Troubleshooting
 
 - `invalid_api_key`: the key was deleted or mistyped. Create a new one in [Settings > API Keys](https://imagesv2.ai/settings/apikeys?utm_source=dify).
-- `insufficient_credits`: top up on the [pricing page](https://imagesv2.ai/pricing?utm_source=dify).
+- `insufficient_credits`: on a new account, set Quality to Low and Number of images to 1 to use the 3-credit first image. Otherwise top up on the [pricing page](https://imagesv2.ai/pricing?utm_source=dify).
 - `rate_limited`: more than 20 generation requests per minute on one key. Wait and retry.
 - Slow responses: high quality GPT Image 2 can take up to about 2 minutes per image.
 

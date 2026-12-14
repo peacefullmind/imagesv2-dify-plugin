@@ -41,7 +41,7 @@ class Imagesv2Client:
         return {
             "Authorization": f"Bearer {self.api_key}",
             "X-Imagesv2-Client": CLIENT_TAG,
-            "User-Agent": "imagesv2-dify-plugin/0.0.1",
+            "User-Agent": "imagesv2-dify-plugin/0.0.2",
         }
 
     def _request(self, method: str, path: str, **kwargs: Any) -> dict[str, Any]:

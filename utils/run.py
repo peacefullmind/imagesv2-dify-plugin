@@ -25,6 +25,8 @@ GPT_SIZE_BY_ASPECT = {
     "2:3": "1024x1536",
 }
 NO_AUTO_ASPECT = {"seedream/5.5", "seedream/5.0-lite"}
+# New accounts get their first low quality image for this many credits.
+FIRST_IMAGE_CREDITS = 3
 
 
 def build_body(params: dict[str, Any], image_urls: list[str] | None = None) -> dict[str, Any]:
@@ -36,7 +38,7 @@ def build_body(params: dict[str, Any], image_urls: list[str] | None = None) -> d
     body: dict[str, Any] = {"model": model, "prompt": prompt}
     if model in GPT_MODELS:
         body["size"] = GPT_SIZE_BY_ASPECT.get(aspect, "auto")
-        body["quality"] = params.get("quality") or "medium"
+        body["quality"] = params.get("quality") or "low"
         n = int(params.get("n") or 1)
         body["n"] = max(1, min(4, n))
         if params.get("transparent_background"):
@@ -48,6 +50,21 @@ def build_body(params: dict[str, Any], image_urls: list[str] | None = None) -> d
     return body
 
 
+def first_image_hint(error: Imagesv2Error, body: dict[str, Any]) -> str:
+    """Point to the first-image offer when the balance covers it but the chosen settings do not."""
+    if error.code != "insufficient_credits" or body.get("model") not in GPT_MODELS:
+        return ""
+    if body.get("quality") == "low" and body.get("n") == 1:
+        return ""
+    balance = error.extra.get("credits_remaining")
+    if not isinstance(balance, (int, float)) or balance < FIRST_IMAGE_CREDITS:
+        return ""
+    return (
+        f"\nNew account? Your first image costs only {FIRST_IMAGE_CREDITS} credits:"
+        " set Quality to Low and Number of images to 1, then run again."
+    )
+
+
 def run_generation(
     tool: Any, client: Imagesv2Client, body: dict[str, Any]
 ) -> Generator[ToolInvokeMessage, None, None]:
@@ -56,7 +73,7 @@ def run_generation(
         task = client.wait(created["id"])
     except Imagesv2Error as e:
         # Raise so the workflow node fails visibly instead of passing an error string downstream.
-        raise RuntimeError(f"imagesv2 error: {e}") from e
+        raise RuntimeError(f"imagesv2 error: {e}{first_image_hint(e, body)}") from e
 
     if task.get("status") != "success":
         raise RuntimeError(
